@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Quiz Challenge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Bangers&family=Righteous&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 0.5s ease;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Background Themes */
+        .general-bg {
+            background-image: linear-gradient(rgba(15, 12, 41, 0.8), rgba(48, 43, 99, 0.8)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1352&q=80');
+        }
+
+        .sports-bg {
+            background-image: linear-gradient(rgba(26, 42, 108, 0.8), rgba(178, 31, 31, 0.8)), url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1405&q=80');
+        }
+
+        .history-bg {
+            background-image: linear-gradient(rgba(58, 28, 113, 0.8), rgba(215, 109, 119, 0.8)), url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        }
+
+        .science-bg {
+            background-image: linear-gradient(rgba(0, 82, 217, 0.8), rgba(67, 100, 247, 0.8)), url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        }
+
+        .politics-bg {
+            background-image: linear-gradient(rgba(17, 153, 142, 0.8), rgba(56, 239, 125, 0.8)), url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        }
+
+        .mixed-bg {
+            background-image: linear-gradient(rgba(252, 74, 26, 0.8), rgba(247, 183, 51, 0.8)), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        }
+
+        /* Particle Background */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 25px;
+            padding: 50px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateY(0);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .login-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .login-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, #ff8a00, #e52e71);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-family: 'Righteous', cursive;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 0 3px rgba(255, 138, 0, 0.3);
+            border-color: rgba(255, 138, 0, 0.5);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff8a00, #e52e71);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #e52e71, #ff8a00);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn:hover:after {
+            opacity: 1;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .signup-text {
+            margin-top: 25px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .signup-text a {
+            color: #ff8a00;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .signup-text a:hover {
+            color: #e52e71;
+            text-decoration: underline;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .dashboard-title {
+            font-size: 3rem;
+            text-align: center;
+            margin: 40px 0;
+            background: linear-gradient(to right, #ff8a00, #e52e71);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-family: 'Righteous', cursive;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .rules-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .rules-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ff8a00;
+            font-weight: 600;
+        }
+
+        .rules-list {
+            list-style-type: none;
+        }
+
+        .rules-list li {
+            margin-bottom: 15px;
+            padding-left: 35px;
+            position: relative;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .rules-list li:before {
+            content: "✓";
+            color: #e52e71;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: bold;
+        }
+
+        /* Category Selection */
+        .category-selection {
+            margin: 40px 0;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .category-card.selected {
+            border-color: #ff8a00;
+            background: rgba(255, 138, 0, 0.25);
+            transform: scale(1.05);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.2);
+        }
+
+        .category-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .start-btn-container {
+            text-align: center;
+            margin: 50px 0;
+        }
+
+        /* Quiz Game Styles */
+        .quiz-container {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .level-display, .score-display {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .level-display {
+            color: #ff8a00;
+        }
+
+        .score-display {
+            color: #e52e71;
+        }
+
+        .current-category {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            color: #4cd137;
+            margin: 0 auto 20px;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        .timer-container {
+            width: 70px;
+            height: 70px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .timer-background {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .timer-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .timer-circle {
+            fill: none;
+            stroke: url(#timer-gradient);
+            stroke-width: 5;
+            stroke-dasharray: 219;
+            stroke-dashoffset: 219;
+            transition: stroke-dashoffset 1s linear;
+            stroke-linecap: round;
+        }
+
+        .question-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateY(0);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .question-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .question-category {
+            display: inline-block;
+            background: rgba(255, 138, 0, 0.25);
+            color: #ff8a00;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 500;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px 25px;
+            color: #fff;
+            font-size: 1.1rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(10px);
+        }
+
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            margin-right: 20px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover .option-letter {
+            background: rgba(255, 138, 0, 0.4);
+            color: #ff8a00;
+        }
+
+        .option-text {
+            flex: 1;
+        }
+
+        /* Result Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-container {
+            background: rgba(15, 12, 41, 0.9);
+            border-radius: 25px;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            transform: scale(0.8);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            font-size: 6rem;
+            margin-bottom: 25px;
+            transition: all 0.4s ease;
+        }
+
+        .correct-icon {
+            color: #4cd137;
+            text-shadow: 0 0 20px rgba(76, 209, 55, 0.5);
+            animation: bounce 0.5s ease;
+        }
+
+        .wrong-icon {
+            color: #e84118;
+            text-shadow: 0 0 20px rgba(232, 65, 24, 0.5);
+            animation: shake 0.5s ease;
+        }
+
+        .timeup-icon {
+            color: #fbc531;
+            text-shadow: 0 0 20px rgba(251, 197, 49, 0.5);
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            background: linear-gradient(to right, #ff8a00, #e52e71);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .modal-message {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-btn {
+            padding: 15px 30px;
+            min-width: 180px;
+        }
+
+        /* Final Results Styles */
+        .results-container {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .results-title {
+            font-size: 3rem;
+            margin: 40px 0;
+            background: linear-gradient(to right, #ff8a00, #e52e71);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-family: 'Righteous', cursive;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .results-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateY(0);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .results-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .results-score {
+            font-size: 4rem;
+            background: linear-gradient(to right, #4cd137, #0097e6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 30px 0;
+            font-weight: 700;
+        }
+
+        .results-level {
+            font-size: 2rem;
+            background: linear-gradient(to right, #ff8a00, #e52e71);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .results-message {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            20%, 60% {
+                transform: translateX(-10px);
+            }
+            40%, 80% {
+                transform: translateX(10px);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .login-box {
+                padding: 40px 25px;
+            }
+
+            .dashboard-title, .results-title {
+                font-size: 2.5rem;
+            }
+
+            .question-text {
+                font-size: 1.3rem;
+            }
+
+            .option-btn {
+                padding: 18px 20px;
+            }
+
+            .modal-container {
+                padding: 30px;
+            }
+
+            .modal-title {
+                font-size: 2rem;
+            }
+
+            .results-score {
+                font-size: 3.5rem;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 30px 20px;
+            }
+
+            .dashboard-title, .results-title {
+                font-size: 2rem;
+            }
+
+            .quiz-header {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .question-container {
+                padding: 30px;
+            }
+
+            .question-text {
+                font-size: 1.2rem;
+            }
+
+            .option-btn {
+                padding: 15px;
+                font-size: 1rem;
+            }
+
+            .option-letter {
+                width: 35px;
+                height: 35px;
+                margin-right: 15px;
+            }
+
+            .modal-buttons {
+                flex-direction: column;
+            }
+
+            .modal-btn {
+                width: 100%;
+            }
+
+            .results-score {
+                font-size: 3rem;
+            }
+
+            .results-level {
+                font-size: 1.5rem;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="general-bg">
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+
+    <!-- Login Page -->
+    <div class="login-container" id="login-container">
+        <div class="login-box float">
+            <h1 class="login-title">Ultimate Quiz Challenge</h1>
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username">
+            </div>
+            <button class="btn" id="login-btn"><span>Start Game</span></button>
+            <p class="signup-text">Don't have an account? <a href="#" id="signup-link">Sign up</a></p>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="container dashboard" id="dashboard">
+        <h1 class="dashboard-title">Ultimate Quiz Challenge</h1>
+        <div class="rules-container">
+            <h2 class="rules-title">Game Rules</h2>
+            <ul class="rules-list">
+                <li>Select your preferred quiz category</li>
+                <li>Answer questions correctly to advance through levels</li>
+                <li>Each question has a 60-second time limit</li>
+                <li>Questions get progressively harder</li>
+                <li>Complete all levels to win the game</li>
+                <li>Have fun and test your knowledge!</li>
+            </ul>
+        </div>
+
+        <!-- Category Selection -->
+        <div class="category-selection">
+            <h3 class="category-title">Select Quiz Category</h3>
+            <div class="category-grid">
+                <div class="category-card" data-category="general">
+                    <div class="category-icon">🌍</div>
+                    <div class="category-name">General Knowledge</div>
+                </div>
+                <div class="category-card" data-category="sports">
+                    <div class="category-icon">⚽</div>
+                    <div class="category-name">Sports</div>
+                </div>
+                <div class="category-card" data-category="history">
+                    <div class="category-icon">🏛️</div>
+                    <div class="category-name">History</div>
+                </div>
+                <div class="category-card" data-category="science">
+                    <div class="category-icon">🔬</div>
+                    <div class="category-name">Science</div>
+                </div>
+                <div class="category-card" data-category="politics">
+                    <div class="category-icon">🏛️</div>
+                    <div class="category-name">Politics</div>
+                </div>
+                <div class="category-card" data-category="mixed">
+                    <div class="category-icon">🎲</div>
+                    <div class="category-name">Mixed</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="start-btn-container">
+            <button class="btn pulse" id="start-btn"><span>Start Quiz</span></button>
+        </div>
+    </div>
+
+    <!-- Quiz Game -->
+    <div class="container quiz-container" id="quiz-container">
+        <div class="quiz-header">
+            <div class="level-display">Level: <span id="current-level">1</span></div>
+            <div class="timer-container">
+                <div class="timer-background">
+                    <div class="timer-text" id="timer-text">60</div>
+                </div>
+                <svg class="timer-svg" viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="timer-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#ff8a00" />
+                            <stop offset="100%" stop-color="#e52e71" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="timer-circle" cx="50" cy="50" r="35"></circle>
+                </svg>
+            </div>
+            <div class="score-display">Score: <span id="current-score">0</span></div>
+        </div>
+        <div class="current-category" id="current-category">Category: General Knowledge</div>
+        <div class="question-container">
+            <div class="question-category" id="question-category">General Knowledge</div>
+            <div class="question-text" id="question-text">Loading question...</div>
+            <div class="options-container" id="options-container">
+                <!-- Options will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-container">
+            <div class="modal-icon" id="modal-icon">✅</div>
+            <h2 class="modal-title" id="modal-title">Correct!</h2>
+            <p class="modal-message" id="modal-message">You answered correctly and earned 10 points!</p>
+            <div class="modal-buttons">
+                <button class="btn modal-btn" id="next-btn"><span>Next Question</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Results -->
+    <div class="container results-container" id="results-container">
+        <h1 class="results-title">Quiz Results</h1>
+        <div class="results-card">
+            <div class="results-score">Score: <span id="final-score">0</span></div>
+            <div class="results-level">Level Reached: <span id="final-level">1</span></div>
+            <p class="results-message" id="results-message">Great job! You're a quiz master!</p>
+            <div class="modal-buttons">
+                <button class="btn modal-btn" id="play-again-btn"><span>Play Again</span></button>
+                <button class="btn modal-btn" id="exit-btn"><span>Exit</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="correct-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="wrong-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="timeup-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="background-music" loop preload="auto">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-game-show-suspense-waiting-668.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // DOM Elements
+        const loginContainer = document.getElementById('login-container');
+        const dashboard = document.getElementById('dashboard');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const resultModal = document.getElementById('result-modal');
+        
+        const usernameInput = document.getElementById('username');
+        const loginBtn = document.getElementById('login-btn');
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const playAgainBtn = document.getElementById('play-again-btn');
+        const exitBtn = document.getElementById('exit-btn');
+        
+        const currentLevelEl = document.getElementById('current-level');
+        const currentScoreEl = document.getElementById('current-score');
+        const currentCategoryEl = document.getElementById('current-category');
+        const questionCategoryEl = document.getElementById('question-category');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const timerText = document.getElementById('timer-text');
+        const timerCircle = document.querySelector('.timer-circle');
+        
+        const modalIcon = document.getElementById('modal-icon');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        
+        const finalScoreEl = document.getElementById('final-score');
+        const finalLevelEl = document.getElementById('final-level');
+        const resultsMessageEl = document.getElementById('results-message');
+        
+        // Category Selection Elements
+        const categoryCards = document.querySelectorAll('.category-card');
+        
+        // Audio Elements
+        const correctSound = document.getElementById('correct-sound');
+        const wrongSound = document.getElementById('wrong-sound');
+        const timeupSound = document.getElementById('timeup-sound');
+        const backgroundMusic = document.getElementById('background-music');
+        
+        // Game Variables
+        let currentUser = '';
+        let currentLevel = 1;
+        let score = 0;
+        let timer;
+        let timeLeft = 60;
+        let currentQuestionIndex = 0;
+        let questions = [];
+        let selectedCategory = 'general';
+        let usedQuestionIds = new Set();
+        let categoryQuestions = {
+            general: [],
+            sports: [],
+            history: [],
+            science: [],
+            politics: [],
+            mixed: []
+        };
+        
+        // Questions Data (expanded with more questions)
+        const questionsData = {
+            // General Knowledge Questions (25 questions)
+            general: [
+                {
+                    id: "gen1",
+                    category: "General Knowledge",
+                    question: "What is the capital of France?",
+                    options: ["Berlin", "Madrid", "Paris", "Rome"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "gen2",
+                    category: "General Knowledge",
+                    question: "Which planet is known as the Red Planet?",
+                    options: ["Venus", "Mars", "Jupiter", "Saturn"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "gen3",
+                    category: "General Knowledge",
+                    question: "What is the largest ocean on Earth?",
+                    options: ["Atlantic", "Indian", "Arctic", "Pacific"],
+                    answer: 3,
+                    points: 10
+                },
+                {
+                    id: "gen4",
+                    category: "General Knowledge",
+                    question: "Which country is known as the Land of the Rising Sun?",
+                    options: ["China", "South Korea", "Thailand", "Japan"],
+                    answer: 3,
+                    points: 10
+                },
+                {
+                    id: "gen5",
+                    category: "General Knowledge",
+                    question: "What is the currency of Japan?",
+                    options: ["Won", "Yen", "Ringgit", "Baht"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "gen6",
+                    category: "General Knowledge",
+                    question: "Which language has the most native speakers?",
+                    options: ["English", "Spanish", "Hindi", "Mandarin Chinese"],
+                    answer: 3,
+                    points: 10
+                },
+                {
+                    id: "gen7",
+                    category: "General Knowledge",
+                    question: "What is the tallest mountain in the world?",
+                    options: ["K2", "Mount Everest", "Kangchenjunga", "Lhotse"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "gen8",
+                    category: "General Knowledge",
+                    question: "Which country has the most time zones?",
+                    options: ["United States", "Russia", "China", "France"],
+                    answer: 3,
+                    points: 10
+                },
+                {
+                    id: "gen9",
+                    category: "General Knowledge",
+                    question: "What is the largest country by area?",
+                    options: ["Canada", "China", "United States", "Russia"],
+                    answer: 3,
+                    points: 10
+                },
+                {
+                    id: "gen10",
+                    category: "General Knowledge",
+                    question: "Which country has the longest coastline in the world?",
+                    options: ["Russia", "Canada", "Australia", "United States"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "gen11",
+                    category: "General Knowledge",
+                    question: "What is the most widely spoken language in the world?",
+                    options: ["English", "Mandarin Chinese", "Spanish", "Hindi"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "gen12",
+                    category: "General Knowledge",
+                    question: "Which continent is the most populous?",
+                    options: ["Africa", "Europe", "Asia", "North America"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "gen13",
+                    category: "General Knowledge",
+                    question: "What is the largest desert in the world?",
+                    options: ["Sahara", "Arabian", "Gobi", "Antarctic"],
+                    answer: 3,
+                    points: 10
+                },
+                {
+                    id: "gen14",
+                    category: "General Knowledge",
+                    question: "Which country is both an island and a continent?",
+                    options: ["Greenland", "Madagascar", "Australia", "New Zealand"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "gen15",
+                    category: "General Knowledge",
+                    question: "What is the smallest country in the world?",
+                    options: ["Monaco", "Vatican City", "San Marino", "Liechtenstein"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "gen16",
+                    category: "General Knowledge",
+                    question: "Which river is the longest in the world?",
+                    options: ["Amazon", "Nile", "Yangtze", "Mississippi"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "gen17",
+                    category: "General Knowledge",
+                    question: "What is the capital of Canada?",
+                    options: ["Toronto", "Vancouver", "Ottawa", "Montreal"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "gen18",
+                    category: "General Knowledge",
+                    question: "Which country is the largest producer of coffee?",
+                    options: ["Colombia", "Vietnam", "Brazil", "Ethiopia"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "gen19",
+                    category: "General Knowledge",
+                    question: "What is the most common surname in the world?",
+                    options: ["Smith", "Zhang", "Wang", "Li"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "gen20",
+                    category: "General Knowledge",
+                    question: "Which country has the most islands?",
+                    options: ["Indonesia", "Philippines", "Sweden", "Canada"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "gen21",
+                    category: "General Knowledge",
+                    question: "What is the most visited country in the world?",
+                    options: ["Spain", "France", "United States", "Italy"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "gen22",
+                    category: "General Knowledge",
+                    question: "Which city is known as the Big Apple?",
+                    options: ["Chicago", "Los Angeles", "New York City", "Boston"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "gen23",
+                    category: "General Knowledge",
+                    question: "What is the national flower of Japan?",
+                    options: ["Cherry Blossom", "Rose", "Lotus", "Tulip"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "gen24",
+                    category: "General Knowledge",
+                    question: "Which country invented tea?",
+                    options: ["India", "Japan", "China", "England"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "gen25",
+                    category: "General Knowledge",
+                    question: "What is the most widely eaten meat in the world?",
+                    options: ["Beef", "Chicken", "Pork", "Lamb"],
+                    answer: 2,
+                    points: 10
+                }
+            ],
+            // Sports Questions (25 questions)
+            sports: [
+                {
+                    id: "sports1",
+                    category: "Sports",
+                    question: "Which country won the FIFA World Cup in 2018?",
+                    options: ["Germany", "Brazil", "France", "Argentina"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sports2",
+                    category: "Sports",
+                    question: "In which sport would you perform a slam dunk?",
+                    options: ["Tennis", "Basketball", "Soccer", "Golf"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sports3",
+                    category: "Sports",
+                    question: "Which tennis player has won the most Grand Slam titles in men's singles?",
+                    options: ["Roger Federer", "Rafael Nadal", "Novak Djokovic", "Pete Sampras"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sports4",
+                    category: "Sports",
+                    question: "Which country has won the most Olympic gold medals in athletics?",
+                    options: ["United States", "Russia", "Jamaica", "Kenya"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "sports5",
+                    category: "Sports",
+                    question: "Which country has won the most FIFA World Cup titles?",
+                    options: ["Germany", "Italy", "Argentina", "Brazil"],
+                    answer: 3,
+                    points: 10
+                },
+                {
+                    id: "sports6",
+                    category: "Sports",
+                    question: "Which sport is known as 'the beautiful game'?",
+                    options: ["Basketball", "Tennis", "Soccer", "Cricket"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sports7",
+                    category: "Sports",
+                    question: "How many players are on a baseball team on the field at one time?",
+                    options: ["9", "10", "11", "12"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "sports8",
+                    category: "Sports",
+                    question: "Which country hosted the 2016 Summer Olympics?",
+                    options: ["China", "Brazil", "Russia", "Japan"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sports9",
+                    category: "Sports",
+                    question: "In which sport would you use a shuttlecock?",
+                    options: ["Tennis", "Badminton", "Squash", "Table Tennis"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sports10",
+                    category: "Sports",
+                    question: "Which boxer was known as 'The Greatest' and 'The People's Champion'?",
+                    options: ["Mike Tyson", "Muhammad Ali", "Floyd Mayweather", "George Foreman"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sports11",
+                    category: "Sports",
+                    question: "Which country won the first ever FIFA World Cup in 1930?",
+                    options: ["Brazil", "Uruguay", "Argentina", "Italy"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sports12",
+                    category: "Sports",
+                    question: "In tennis, what is a zero score called?",
+                    options: ["Nil", "Love", "Zero", "Blank"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sports13",
+                    category: "Sports",
+                    question: "Which NBA player has won the most MVP awards?",
+                    options: ["Michael Jordan", "LeBron James", "Kareem Abdul-Jabbar", "Magic Johnson"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sports14",
+                    category: "Sports",
+                    question: "Which country has won the most Rugby World Cups?",
+                    options: ["New Zealand", "South Africa", "Australia", "England"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "sports15",
+                    category: "Sports",
+                    question: "In golf, what is the term for scoring one under par on a hole?",
+                    options: ["Eagle", "Birdie", "Bogey", "Albatross"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sports16",
+                    category: "Sports",
+                    question: "Which athlete has won the most Olympic gold medals?",
+                    options: ["Usain Bolt", "Michael Phelps", "Carl Lewis", "Larisa Latynina"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sports17",
+                    category: "Sports",
+                    question: "Which country invented the sport of cricket?",
+                    options: ["Australia", "India", "England", "South Africa"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sports18",
+                    category: "Sports",
+                    question: "In bowling, what is the term for three consecutive strikes?",
+                    options: ["Turkey", "Eagle", "Hat-trick", "Triple"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "sports19",
+                    category: "Sports",
+                    question: "Which sport uses terms like 'home run' and 'grand slam'?",
+                    options: ["Cricket", "Baseball", "Tennis", "Golf"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sports20",
+                    category: "Sports",
+                    question: "Which country has won the most Winter Olympic medals?",
+                    options: ["United States", "Norway", "Germany", "Canada"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sports21",
+                    category: "Sports",
+                    question: "In which year did Usain Bolt set the 100m world record of 9.58 seconds?",
+                    options: ["2008", "2009", "2010", "2011"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sports22",
+                    category: "Sports",
+                    question: "Which tennis tournament is played on grass courts?",
+                    options: ["US Open", "French Open", "Australian Open", "Wimbledon"],
+                    answer: 3,
+                    points: 10
+                },
+                {
+                    id: "sports23",
+                    category: "Sports",
+                    question: "Which country won the most medals in the 2020 Tokyo Olympics?",
+                    options: ["China", "United States", "Japan", "Great Britain"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sports24",
+                    category: "Sports",
+                    question: "What is the maximum break possible in snooker?",
+                    options: ["147", "155", "167", "180"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "sports25",
+                    category: "Sports",
+                    question: "Which country has won the most Davis Cup titles in tennis?",
+                    options: ["United States", "Australia", "France", "Spain"],
+                    answer: 0,
+                    points: 10
+                }
+            ],
+            // History Questions (25 questions)
+            history: [
+                {
+                    id: "hist1",
+                    category: "History",
+                    question: "Who was the first president of the United States?",
+                    options: ["Thomas Jefferson", "Abraham Lincoln", "George Washington", "John Adams"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "hist2",
+                    category: "History",
+                    question: "The Great Wall of China was built primarily to protect against invasions from which group?",
+                    options: ["Mongols", "Vikings", "Romans", "Persians"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "hist3",
+                    category: "History",
+                    question: "Which ancient civilization built the Machu Picchu complex?",
+                    options: ["Aztec", "Maya", "Inca", "Olmec"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "hist4",
+                    category: "History",
+                    question: "Which ancient wonder was located in the city of Babylon?",
+                    options: ["Great Pyramid of Giza", "Hanging Gardens", "Colossus of Rhodes", "Lighthouse of Alexandria"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "hist5",
+                    category: "History",
+                    question: "In which year did World War II end?",
+                    options: ["1943", "1945", "1947", "1950"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "hist6",
+                    category: "History",
+                    question: "Who was the first woman to win a Nobel Prize?",
+                    options: ["Marie Curie", "Mother Teresa", "Rosalind Franklin", "Florence Nightingale"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "hist7",
+                    category: "History",
+                    question: "Which empire was ruled by Julius Caesar?",
+                    options: ["Greek", "Roman", "Egyptian", "Persian"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "hist8",
+                    category: "History",
+                    question: "In which year did the Titanic sink?",
+                    options: ["1910", "1912", "1914", "1916"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "hist9",
+                    category: "History",
+                    question: "Who invented the telephone?",
+                    options: ["Thomas Edison", "Alexander Graham Bell", "Nikola Tesla", "Guglielmo Marconi"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "hist10",
+                    category: "History",
+                    question: "Which country was the first to give women the right to vote?",
+                    options: ["United States", "United Kingdom", "New Zealand", "Sweden"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "hist11",
+                    category: "History",
+                    question: "Who painted the Mona Lisa?",
+                    options: ["Michelangelo", "Leonardo da Vinci", "Raphael", "Donatello"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "hist12",
+                    category: "History",
+                    question: "Which ancient civilization invented paper?",
+                    options: ["Egyptian", "Greek", "Chinese", "Roman"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "hist13",
+                    category: "History",
+                    question: "Who was the first person to walk on the moon?",
+                    options: ["Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin", "John Glenn"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "hist14",
+                    category: "History",
+                    question: "In which year did the Berlin Wall fall?",
+                    options: ["1987", "1989", "1991", "1993"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "hist15",
+                    category: "History",
+                    question: "Which country was the first to launch a satellite into space?",
+                    options: ["United States", "Soviet Union", "China", "France"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "hist16",
+                    category: "History",
+                    question: "Who wrote the Declaration of Independence?",
+                    options: ["George Washington", "Thomas Jefferson", "Benjamin Franklin", "John Adams"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "hist17",
+                    category: "History",
+                    question: "Which ancient civilization built the pyramids?",
+                    options: ["Greek", "Roman", "Egyptian", "Persian"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "hist18",
+                    category: "History",
+                    question: "In which year did Christopher Columbus reach the Americas?",
+                    options: ["1492", "1502", "1512", "1522"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "hist19",
+                    category: "History",
+                    question: "Who was the first female Prime Minister of the United Kingdom?",
+                    options: ["Theresa May", "Margaret Thatcher", "Indira Gandhi", "Angela Merkel"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "hist20",
+                    category: "History",
+                    question: "Which war was fought between the North and South regions of the United States?",
+                    options: ["Revolutionary War", "Civil War", "World War I", "World War II"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "hist21",
+                    category: "History",
+                    question: "Who was the first emperor of Rome?",
+                    options: ["Julius Caesar", "Augustus", "Nero", "Caligula"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "hist22",
+                    category: "History",
+                    question: "Which country was the first to industrialize?",
+                    options: ["France", "Germany", "United States", "United Kingdom"],
+                    answer: 3,
+                    points: 10
+                },
+                {
+                    id: "hist23",
+                    category: "History",
+                    question: "Who discovered penicillin?",
+                    options: ["Marie Curie", "Alexander Fleming", "Louis Pasteur", "Robert Koch"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "hist24",
+                    category: "History",
+                    question: "In which year did the French Revolution begin?",
+                    options: ["1776", "1789", "1804", "1815"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "hist25",
+                    category: "History",
+                    question: "Who was the leader of the Soviet Union during World War II?",
+                    options: ["Vladimir Lenin", "Joseph Stalin", "Nikita Khrushchev", "Leon Trotsky"],
+                    answer: 1,
+                    points: 10
+                }
+            ],
+            // Science Questions (25 questions)
+            science: [
+                {
+                    id: "sci1",
+                    category: "Science",
+                    question: "What is the chemical symbol for gold?",
+                    options: ["Go", "Gd", "Au", "Ag"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sci2",
+                    category: "Science",
+                    question: "What is the largest organ in the human body?",
+                    options: ["Liver", "Brain", "Skin", "Heart"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sci3",
+                    category: "Science",
+                    question: "What is the hardest natural substance on Earth?",
+                    options: ["Gold", "Iron", "Diamond", "Quartz"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sci4",
+                    category: "Science",
+                    question: "What is the only metal that is liquid at room temperature?",
+                    options: ["Mercury", "Bromine", "Gallium", "Cesium"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "sci5",
+                    category: "Science",
+                    question: "What is the chemical formula for water?",
+                    options: ["H2O2", "CO2", "H2O", "NaCl"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sci6",
+                    category: "Science",
+                    question: "Which planet is closest to the sun?",
+                    options: ["Venus", "Mercury", "Earth", "Mars"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sci7",
+                    category: "Science",
+                    question: "What is the largest planet in our solar system?",
+                    options: ["Earth", "Saturn", "Jupiter", "Neptune"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sci8",
+                    category: "Science",
+                    question: "What is the main gas that makes up the Earth's atmosphere?",
+                    options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sci9",
+                    category: "Science",
+                    question: "What is the study of fossils called?",
+                    options: ["Geology", "Paleontology", "Archaeology", "Meteorology"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sci10",
+                    category: "Science",
+                    question: "Which scientist developed the theory of relativity?",
+                    options: ["Isaac Newton", "Albert Einstein", "Galileo Galilei", "Stephen Hawking"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sci11",
+                    category: "Science",
+                    question: "What is the chemical symbol for silver?",
+                    options: ["Si", "Sv", "Ag", "Au"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sci12",
+                    category: "Science",
+                    question: "Which gas do plants absorb from the atmosphere?",
+                    options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sci13",
+                    category: "Science",
+                    question: "What is the human body's largest bone?",
+                    options: ["Humerus", "Femur", "Tibia", "Pelvis"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sci14",
+                    category: "Science",
+                    question: "What is the chemical symbol for sodium?",
+                    options: ["So", "Sd", "Na", "No"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sci15",
+                    category: "Science",
+                    question: "Which blood type is known as the universal donor?",
+                    options: ["A", "B", "AB", "O"],
+                    answer: 3,
+                    points: 10
+                },
+                {
+                    id: "sci16",
+                    category: "Science",
+                    question: "What is the speed of light?",
+                    options: ["300,000 km/s", "150,000 km/s", "500,000 km/s", "1,000,000 km/s"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "sci17",
+                    category: "Science",
+                    question: "Which element has the atomic number 1?",
+                    options: ["Helium", "Oxygen", "Hydrogen", "Carbon"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sci18",
+                    category: "Science",
+                    question: "What is the process by which plants make their own food called?",
+                    options: ["Respiration", "Photosynthesis", "Transpiration", "Germination"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sci19",
+                    category: "Science",
+                    question: "Which planet is known as the 'Morning Star'?",
+                    options: ["Mars", "Venus", "Jupiter", "Saturn"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sci20",
+                    category: "Science",
+                    question: "What is the chemical symbol for potassium?",
+                    options: ["Pt", "Pm", "K", "Po"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sci21",
+                    category: "Science",
+                    question: "What is the largest species of shark?",
+                    options: ["Great White Shark", "Whale Shark", "Tiger Shark", "Hammerhead Shark"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sci22",
+                    category: "Science",
+                    question: "Which gas is most abundant in the Earth's atmosphere?",
+                    options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Argon"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "sci23",
+                    category: "Science",
+                    question: "What is the study of earthquakes called?",
+                    options: ["Meteorology", "Seismology", "Volcanology", "Geology"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sci24",
+                    category: "Science",
+                    question: "Which planet has the most moons?",
+                    options: ["Jupiter", "Saturn", "Uranus", "Neptune"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "sci25",
+                    category: "Science",
+                    question: "What is the chemical symbol for iron?",
+                    options: ["Ir", "Fe", "In", "Io"],
+                    answer: 1,
+                    points: 10
+                }
+            ],
+            // Politics Questions (25 questions)
+            politics: [
+                {
+                    id: "pol1",
+                    category: "Politics",
+                    question: "Who was the first female Prime Minister of India?",
+                    options: ["Sonia Gandhi", "Indira Gandhi", "Pratibha Patil", "Mamata Banerjee"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "pol2",
+                    category: "Politics",
+                    question: "Who is the current President of the United States (as of 2023)?",
+                    options: ["Donald Trump", "Barack Obama", "Joe Biden", "Kamala Harris"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "pol3",
+                    category: "Politics",
+                    question: "Which Indian Prime Minister introduced the economic liberalization reforms in 1991?",
+                    options: ["Rajiv Gandhi", "P.V. Narasimha Rao", "Atal Bihari Vajpayee", "Manmohan Singh"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "pol4",
+                    category: "Politics",
+                    question: "Who was the first President of the United States?",
+                    options: ["Thomas Jefferson", "Abraham Lincoln", "George Washington", "John Adams"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "pol5",
+                    category: "Politics",
+                    question: "Which political party is currently in power in the United Kingdom (as of 2023)?",
+                    options: ["Labour Party", "Conservative Party", "Liberal Democrats", "Green Party"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "pol6",
+                    category: "Politics",
+                    question: "Who was the first female Prime Minister of the United Kingdom?",
+                    options: ["Theresa May", "Margaret Thatcher", "Angela Merkel", "Jacinda Ardern"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "pol7",
+                    category: "Politics",
+                    question: "Which country has the oldest written constitution still in use?",
+                    options: ["United Kingdom", "United States", "France", "Switzerland"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "pol8",
+                    category: "Politics",
+                    question: "Who was the first African American President of the United States?",
+                    options: ["Jesse Jackson", "Barack Obama", "Colin Powell", "Kamala Harris"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "pol9",
+                    category: "Politics",
+                    question: "Which country is not a permanent member of the United Nations Security Council?",
+                    options: ["China", "France", "Germany", "Russia"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "pol10",
+                    category: "Politics",
+                    question: "Who was the first female Chancellor of Germany?",
+                    options: ["Angela Merkel", "Hillary Clinton", "Theresa May", "Jacinda Ardern"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "pol11",
+                    category: "Politics",
+                    question: "Which Indian state was the first to have a woman Chief Minister?",
+                    options: ["Tamil Nadu", "Uttar Pradesh", "West Bengal", "Delhi"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "pol12",
+                    category: "Politics",
+                    question: "Who was the first President of independent India?",
+                    options: ["Jawaharlal Nehru", "Rajendra Prasad", "Sardar Patel", "Lal Bahadur Shastri"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "pol13",
+                    category: "Politics",
+                    question: "Which country has the most members in its national parliament?",
+                    options: ["China", "India", "United States", "United Kingdom"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "pol14",
+                    category: "Politics",
+                    question: "Who was the longest-serving British Prime Minister of the 20th century?",
+                    options: ["Winston Churchill", "Margaret Thatcher", "Tony Blair", "David Lloyd George"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "pol15",
+                    category: "Politics",
+                    question: "Which country was the first to legalize same-sex marriage?",
+                    options: ["Canada", "Netherlands", "United States", "Sweden"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "pol16",
+                    category: "Politics",
+                    question: "Who was the first female Supreme Court Justice of the United States?",
+                    options: ["Ruth Bader Ginsburg", "Sandra Day O'Connor", "Sonia Sotomayor", "Elena Kagan"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "pol17",
+                    category: "Politics",
+                    question: "Which Indian Prime Minister was assassinated while in office?",
+                    options: ["Jawaharlal Nehru", "Indira Gandhi", "Rajiv Gandhi", "Lal Bahadur Shastri"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "pol18",
+                    category: "Politics",
+                    question: "Who was the first Secretary-General of the United Nations?",
+                    options: ["Dag Hammarskjöld", "Trygve Lie", "Kurt Waldheim", "U Thant"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "pol19",
+                    category: "Politics",
+                    question: "Which country has the most political parties represented in its parliament?",
+                    options: ["United States", "India", "Germany", "Switzerland"],
+                    answer: 1,
+                    points: 10
+                },
+                {
+                    id: "pol20",
+                    category: "Politics",
+                    question: "Who was the first female President of the United Nations General Assembly?",
+                    options: ["Vijaya Lakshmi Pandit", "Golda Meir", "Indira Gandhi", "Margaret Thatcher"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "pol21",
+                    category: "Politics",
+                    question: "Which country has the oldest continuous democracy?",
+                    options: ["United States", "United Kingdom", "Switzerland", "Iceland"],
+                    answer: 2,
+                    points: 10
+                },
+                {
+                    id: "pol22",
+                    category: "Politics",
+                    question: "Who was the first non-Congress Prime Minister of India?",
+                    options: ["Morarji Desai", "Charan Singh", "V.P. Singh", "Atal Bihari Vajpayee"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "pol23",
+                    category: "Politics",
+                    question: "Which country has the most female members of parliament?",
+                    options: ["Rwanda", "Sweden", "Norway", "Finland"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "pol24",
+                    category: "Politics",
+                    question: "Who was the first Dalit President of India?",
+                    options: ["K.R. Narayanan", "Pratibha Patil", "Ram Nath Kovind", "A.P.J. Abdul Kalam"],
+                    answer: 0,
+                    points: 10
+                },
+                {
+                    id: "pol25",
+                    category: "Politics",
+                    question: "Which country has the highest voter turnout in national elections?",
+                    options: ["Australia", "Belgium", "Sweden", "United States"],
+                    answer: 1,
+                    points: 10
+                }
+            ]
+        };
+
+        // Initialize the game
+        function initGame() {
+            // Initialize particles.js
+            particlesJS("particles-js", {
+                "particles": {
+                    "number": {
+                        "value": 80,
+                        "density": {
+                            "enable": true,
+                            "value_area": 800
+                        }
+                    },
+                    "color": {
+                        "value": "#ffffff"
+                    },
+                    "shape": {
+                        "type": "circle",
+                        "stroke": {
+                            "width": 0,
+                            "color": "#000000"
+                        },
+                        "polygon": {
+                            "nb_sides": 5
+                        }
+                    },
+                    "opacity": {
+                        "value": 0.3,
+                        "random": true,
+                        "anim": {
+                            "enable": true,
+                            "speed": 1,
+                            "opacity_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "size": {
+                        "value": 3,
+                        "random": true,
+                        "anim": {
+                            "enable": true,
+                            "speed": 2,
+                            "size_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "line_linked": {
+                        "enable": true,
+                        "distance": 150,
+                        "color": "#ffffff",
+                        "opacity": 0.2,
+                        "width": 1
+                    },
+                    "move": {
+                        "enable": true,
+                        "speed": 1,
+                        "direction": "none",
+                        "random": true,
+                        "straight": false,
+                        "out_mode": "out",
+                        "bounce": false,
+                        "attract": {
+                            "enable": false,
+                            "rotateX": 600,
+                            "rotateY": 1200
+                        }
+                    }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                        "onhover": {
+                            "enable": true,
+                            "mode": "grab"
+                        },
+                        "onclick": {
+                            "enable": true,
+                            "mode": "push"
+                        },
+                        "resize": true
+                    },
+                    "modes": {
+                        "grab": {
+                            "distance": 140,
+                            "line_linked": {
+                                "opacity": 1
+                            }
+                        },
+                        "bubble": {
+                            "distance": 400,
+                            "size": 40,
+                            "duration": 2,
+                            "opacity": 8,
+                            "speed": 3
+                        },
+                        "repulse": {
+                            "distance": 200,
+                            "duration": 0.4
+                        },
+                        "push": {
+                            "particles_nb": 4
+                        },
+                        "remove": {
+                            "particles_nb": 2
+                        }
+                    }
+                },
+                "retina_detect": true
+            });
+
+            // Prepare mixed questions
+            prepareMixedQuestions();
+
+            // Set up event listeners
+            loginBtn.addEventListener('click', startLogin);
+            startBtn.addEventListener('click', startQuiz);
+            nextBtn.addEventListener('click', nextQuestion);
+            playAgainBtn.addEventListener('click', resetGame);
+            exitBtn.addEventListener('click', exitGame);
+
+            // Category selection
+            categoryCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    categoryCards.forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                    selectedCategory = card.dataset.category;
+                    updateBackground(selectedCategory);
+                });
+            });
+
+            // Select General Knowledge by default
+            document.querySelector('.category-card[data-category="general"]').classList.add('selected');
+
+            // Try to play background music (will be muted in most browsers until user interaction)
+            backgroundMusic.volume = 0.2;
+            try {
+                const playPromise = backgroundMusic.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log("Autoplay prevented");
+                    });
+                }
+            } catch (e) {
+                console.log("Autoplay prevented");
+            }
+        }
+
+        // Prepare mixed questions by combining questions from all categories
+        function prepareMixedQuestions() {
+            const allQuestions = [];
+            Object.keys(questionsData).forEach(category => {
+                allQuestions.push(...questionsData[category]);
+            });
+            
+            // Shuffle and select 100 questions for mixed category
+            shuffleArray(allQuestions);
+            categoryQuestions.mixed = allQuestions.slice(0, 100);
+            
+            // Copy other categories
+            Object.keys(questionsData).forEach(category => {
+                categoryQuestions[category] = [...questionsData[category]];
+            });
+        }
+
+        // Update background based on selected category
+        function updateBackground(category) {
+            document.body.className = '';
+            document.body.classList.add(`${category}-bg`);
+        }
+
+        // Start login process
+        function startLogin() {
+            const username = usernameInput.value.trim();
+            if (username === '') {
+                alert('Please enter a username');
+                return;
+            }
+            
+            currentUser = username;
+            loginContainer.style.display = 'none';
+            dashboard.style.display = 'block';
+            
+            // Now that we have user interaction, we can play music
+            const playPromise = backgroundMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log("Playback prevented");
+                });
+            }
+        }
+        
+        // Start the quiz
+        function startQuiz() {
+            dashboard.style.display = 'none';
+            quizContainer.style.display = 'block';
+            
+            // Reset game variables
+            currentLevel = 1;
+            score = 0;
+            currentQuestionIndex = 0;
+            usedQuestionIds = new Set();
+            
+            // Update UI
+            currentLevelEl.textContent = currentLevel;
+            currentScoreEl.textContent = score;
+            
+            // Set category display
+            const categoryNames = {
+                general: "General Knowledge",
+                sports: "Sports",
+                history: "History",
+                science: "Science",
+                politics: "Politics",
+                mixed: "Mixed"
+            };
+            currentCategoryEl.textContent = `Category: ${categoryNames[selectedCategory]}`;
+            
+            // Load questions for selected category
+            questions = getRandomQuestions(categoryQuestions[selectedCategory], 25);
+            
+            // Display first question
+            displayQuestion();
+        }
+
+        // Get random questions ensuring no repeats
+        function getRandomQuestions(questionPool, count) {
+            const availableQuestions = questionPool.filter(q => !usedQuestionIds.has(q.id));
+            if (availableQuestions.length < count) {
+                // If we're running low on questions, reset used questions
+                usedQuestionIds = new Set();
+                return shuffleArray([...questionPool]).slice(0, count);
+            }
+            
+            const selectedQuestions = [];
+            while (selectedQuestions.length < count && availableQuestions.length > 0) {
+                const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+                const selectedQuestion = availableQuestions[randomIndex];
+                selectedQuestions.push(selectedQuestion);
+                usedQuestionIds.add(selectedQuestion.id);
+                availableQuestions.splice(randomIndex, 1);
+            }
+            
+            return selectedQuestions;
+        }
+        
+        // Display current question
+        function displayQuestion() {
+            // Reset timer
+            resetTimer();
+            startTimer();
+            
+            const currentQuestion = questions[currentQuestionIndex];
+            
+            // Update UI
+            questionCategoryEl.textContent = currentQuestion.category;
+            questionTextEl.textContent = currentQuestion.question;
+            
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            
+            // Add new options
+            const optionLetters = ['A', 'B', 'C', 'D'];
+            currentQuestion.options.forEach((option, index) => {
+                const optionBtn = document.createElement('button');
+                optionBtn.className = 'option-btn';
+                optionBtn.innerHTML = `
+                    <span class="option-letter">${optionLetters[index]}</span>
+                    <span class="option-text">${option}</span>
+                `;
+                optionBtn.addEventListener('click', () => checkAnswer(index));
+                optionsContainer.appendChild(optionBtn);
+            });
+        }
+        
+        // Check if selected answer is correct
+        function checkAnswer(selectedIndex) {
+            clearInterval(timer);
+            
+            const currentQuestion = questions[currentQuestionIndex];
+            const isCorrect = selectedIndex === currentQuestion.answer;
+            
+            // Show result modal
+            if (isCorrect) {
+                // Correct answer
+                modalIcon.textContent = '✓';
+                modalIcon.className = 'modal-icon correct-icon';
+                modalTitle.textContent = 'Correct!';
+                modalMessage.textContent = `You answered correctly and earned ${currentQuestion.points} points!`;
+                
+                // Update score
+                score += currentQuestion.points;
+                currentScoreEl.textContent = score;
+                
+                // Play sound
+                correctSound.currentTime = 0;
+                correctSound.play().catch(e => console.log("Audio play failed"));
+                
+                // Create confetti effect
+                createConfetti();
+            } else {
+                // Wrong answer
+                modalIcon.textContent = '✗';
+                modalIcon.className = 'modal-icon wrong-icon';
+                modalTitle.textContent = 'Wrong Answer!';
+                modalMessage.textContent = `The correct answer was: ${currentQuestion.options[currentQuestion.answer]}`;
+                
+                // Play sound
+                wrongSound.currentTime = 0;
+                wrongSound.play().catch(e => console.log("Audio play failed"));
+            }
+            
+            // Show modal
+            resultModal.classList.add('active');
+            
+            // Disable all option buttons
+            const optionButtons = document.querySelectorAll('.option-btn');
+            optionButtons.forEach(button => {
+                button.disabled = true;
+            });
+        }
+        
+        // Move to next question or level
+        function nextQuestion() {
+            // Hide modal
+            resultModal.classList.remove('active');
+            
+            // Move to next question
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                // More questions in current level
+                displayQuestion();
+            } else {
+                // Level completed
+                currentQuestionIndex = 0;
+                currentLevel++;
+                
+                if (currentLevel <= 5) { // 5 levels max
+                    // More levels to play
+                    currentLevelEl.textContent = currentLevel;
+                    questions = getRandomQuestions(categoryQuestions[selectedCategory], 25);
+                    displayQuestion();
+                } else {
+                    // Game completed
+                    showFinalResults();
+                }
+            }
+        }
+        
+        // Show final results
+        function showFinalResults() {
+            quizContainer.style.display = 'none';
+            resultsContainer.style.display = 'block';
+            
+            // Update results
+            finalScoreEl.textContent = score;
+            finalLevelEl.textContent = currentLevel - 1;
+            
+            // Set motivational message based on score
+            let message = '';
+            const maxPossibleScore = 5 * 25 * 10; // 5 levels * 25 questions * 10 points
+            const percentage = (score / maxPossibleScore) * 100;
+            
+            if (percentage >= 90) {
+                message = '🏆 Legendary! You are a true quiz master! Perfect score! 🏆';
+            } else if (percentage >= 70) {
+                message = '🌟 Excellent performance! You really know your stuff! 🌟';
+            } else if (percentage >= 50) {
+                message = '👍 Good job! You have solid knowledge across many topics.';
+            } else if (percentage >= 30) {
+                message = '💪 Not bad! Keep learning and you\'ll improve!';
+            } else {
+                message = '😊 Thanks for playing! Try again to improve your score!';
+            }
+            
+            resultsMessageEl.textContent = message;
+        }
+        
+        // Reset the game to start over
+        function resetGame() {
+            resultsContainer.style.display = 'none';
+            dashboard.style.display = 'block';
+            updateBackground(selectedCategory);
+        }
+        
+        // Exit the game
+        function exitGame() {
+            resultsContainer.style.display = 'none';
+            loginContainer.style.display = 'flex';
+            usernameInput.value = '';
+            backgroundMusic.pause();
+            backgroundMusic.currentTime = 0;
+            document.body.className = 'general-bg';
+        }
+        
+        // Timer functions
+        function startTimer() {
+            timeLeft = 60;
+            updateTimerDisplay();
+            
+            // Update timer circle
+            const circumference = 2 * Math.PI * 35;
+            timerCircle.style.strokeDashoffset = circumference;
+            
+            timer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                // Update timer circle
+                const progress = (timeLeft / 60) * circumference;
+                timerCircle.style.strokeDashoffset = progress;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    timeUp();
+                }
+            }, 1000);
+        }
+        
+        function resetTimer() {
+            clearInterval(timer);
+            timeLeft = 60;
+            updateTimerDisplay();
+        }
+        
+        function updateTimerDisplay() {
+            timerText.textContent = timeLeft;
+            
+            // Change color when time is running low
+            if (timeLeft <= 10) {
+                timerText.style.color = '#e52e71';
+                timerCircle.style.stroke = '#e52e71';
+            } else {
+                timerText.style.color = '#fff';
+                timerCircle.style.stroke = 'url(#timer-gradient)';
+            }
+        }
+        
+        function timeUp() {
+            // Show time's up modal
+            modalIcon.textContent = '⏱️';
+            modalIcon.className = 'modal-icon timeup-icon';
+            modalTitle.textContent = 'Time\'s Up!';
+            modalMessage.textContent = 'You ran out of time for this question.';
+            
+            // Play sound
+            timeupSound.currentTime = 0;
+            timeupSound.play().catch(e => console.log("Audio play failed"));
+            
+            // Show modal
+            resultModal.classList.add('active');
+            
+            // Disable all option buttons
+            const optionButtons = document.querySelectorAll('.option-btn');
+            optionButtons.forEach(button => {
+                button.disabled = true;
+            });
+        }
+        
+        // Utility functions
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        function createConfetti() {
+            const colors = ['#ff8a00', '#e52e71', '#4cd137', '#0097e6', '#fbc531', '#00a8ff'];
+            const shapes = ['circle', 'square', 'triangle'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = -20 + 'px';
+                confetti.style.width = Math.random() * 15 + 10 + 'px';
+                confetti.style.height = Math.random() * 15 + 10 + 'px';
+                confetti.style.borderRadius = shapes[Math.floor(Math.random() * shapes.length)] === 'circle' ? '50%' : '0';
+                
+                if (shapes[Math.floor(Math.random() * shapes.length)] === 'triangle') {
+                    confetti.style.width = '0';
+                    confetti.style.height = '0';
+                    confetti.style.backgroundColor = 'transparent';
+                    confetti.style.borderLeft = '10px solid transparent';
+                    confetti.style.borderRight = '10px solid transparent';
+                    confetti.style.borderBottom = '20px solid ' + colors[Math.floor(Math.random() * colors.length)];
+                }
+                
+                document.body.appendChild(confetti);
+                
+                const animationDuration = Math.random() * 3 + 2;
+                const animationDelay = Math.random() * 0.5;
+                
+                confetti.style.animation = `
+                    drop ${animationDuration}s ease-out ${animationDelay}s forwards,
+                    spin ${animationDuration}s linear ${animationDelay}s infinite,
+                    fade ${animationDuration}s ease-out ${animationDelay}s forwards
+                `;
+                
+                // Create keyframes dynamically
+                const keyframes = `
+                    @keyframes drop {
+                        to {
+                            top: 100vh;
+                            left: ${Math.random() * 100}vw;
+                            transform: rotate(${Math.random() * 360}deg);
+                        }
+                    }
+                    @keyframes spin {
+                        from {
+                            transform: rotate(0deg);
+                        }
+                        to {
+                            transform: rotate(${Math.random() > 0.5 ? 360 : -360}deg);
+                        }
+                    }
+                    @keyframes fade {
+                        0% {
+                            opacity: 1;
+                        }
+                        100% {
+                            opacity: 0;
+                        }
+                    }
+                `;
+                
+                const style = document.createElement('style');
+                style.innerHTML = keyframes;
+                document.head.appendChild(style);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                    style.remove();
+                }, (animationDuration + animationDelay) * 1000);
+            }
+        }
+        
+        // Initialize the game when the page loads
+        window.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
